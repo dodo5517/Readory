@@ -43,7 +43,7 @@ class BookRefreshServiceTest {
 
     private BookCandidate candidate(String isbn13) {
         BookCandidate c = new BookCandidate();
-        c.setSource("KAKAO");
+        c.setSource("YES24");
         c.setTitle("새 제목");
         c.setAuthor("새 저자");
         c.setPublisher("새 출판사");

@@ -31,7 +31,7 @@ public class BookSourceLink {
     private Book book;
 
     @Column(nullable = false, length = 20)
-    private String source; // "KAKAO" / "NAVER" / "GOOGLE"
+    private String source; // "YES24" / "NLK" (과거 데이터: "KAKAO")
 
     @Column(name = "external_id", length = 512)
     private String externalId;

@@ -89,7 +89,7 @@ public class BookMatchingAsyncService {
 
             log.info("기존 책 중 확실한 매칭 없음. 외부 API 검색 진행...");
         }
-        // 외부 API 검색 — @Order 기준 폴백 체인(Kakao → 국중도)
+        // 외부 API 검색 — @Order 기준 폴백 체인(YES24 → 국중도)
         List<BookCandidate> candidates = bookCandidateService.findCandidatesExternal(record.getRawTitle(), record.getRawAuthor(), 10);
         // BookMatcher로 베스트 선택
         result = bookMatcherService.pickBest(record.getRawTitle(), record.getRawAuthor(), candidates);

@@ -34,7 +34,7 @@
 | Security | Spring Security, JWT, OAuth2 Client |
 | Storage | Supabase Storage (S3 호환 방식) |
 | HTTP Client | RestClient |
-| 외부 API | 카카오 책 검색, 국립중앙도서관 서지정보 API, 구글 / 카카오 / 네이버 OAuth2 |
+| 외부 API | YES24 Open API, 국립중앙도서관 서지정보 API, 구글 / 카카오 / 네이버 OAuth2 |
 | LLM | Anthropic Claude (Messages API 또는 Claude Code CLI) |
 | 이미지 처리 | Thumbnailator |
 | 문자열 유사도 | Apache Commons Text (JaroWinkler) |
@@ -51,7 +51,7 @@ me.dodo.readingnotes
 ├── domain          # JPA 엔티티
 ├── dto             # 요청/응답 DTO
 ├── exception       # 전역 예외 처리
-├── external        # 외부 API 연동 (카카오·국립중앙도서관 어댑터, LLM 클라이언트)
+├── external        # 외부 API 연동 (YES24·국립중앙도서관 어댑터, LLM 클라이언트)
 ├── repository      # JPA Repository
 ├── scheduler       # 정기 배치 (도서 정보 갱신, 공지 만료)
 ├── service         # 비즈니스 로직
@@ -97,9 +97,9 @@ me.dodo.readingnotes
 - 기록 저장 시 제목·작가 기반으로 자동 매칭 시도 (비동기)
 - JaroWinkler 유사도로 정규화 후 점수 계산, 0.88 이상이면 자동 확정
 - 로컬 DB 후보 조회 (`/candidates/local`), 외부 API 후보 조회 (`/candidates/external`)
-- 카카오 → 국립중앙도서관 순서로 조회하는 어댑터 패턴으로 다중 소스 통합
+- YES24(국내도서 → 외국도서) → 국립중앙도서관 순서로 조회하는 어댑터 패턴으로 다중 소스 통합 (YES24 API 키가 없으면 국립중앙도서관만 사용)
 - 사용자가 직접 책을 선택해 연결하거나 해제 가능
-- 캐시된 도서 정보 갱신 배치: 매일 새벽 4시, 최종 갱신 후 90일 지난 도서를 최대 100권 재조회
+- 캐시된 도서 정보 갱신 배치: 매일 새벽 4시, 최종 갱신 후 90일 지난 도서를 최대 100권 YES24 ISBN 조회로 재조회
 
 **MatchStatus**
 
@@ -238,9 +238,9 @@ SUPABASE_STORAGE_SECRET_KEY=
 SUPABASE_STORAGE_BUCKET=
 
 # ========================
-# Kakao Book Search API
+# YES24 Open API (도서 검색 1순위, 비우면 건너뜀)
 # ========================
-EXTERNAL_KAKAO_BOOK_REST_API_KEY=
+EXTERNAL_YES24_BOOK_API_KEY=
 
 # ========================
 # National Library of Korea Open API

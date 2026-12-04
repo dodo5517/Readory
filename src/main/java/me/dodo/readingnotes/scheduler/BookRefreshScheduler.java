@@ -2,7 +2,7 @@ package me.dodo.readingnotes.scheduler;
 
 import me.dodo.readingnotes.domain.Book;
 import me.dodo.readingnotes.dto.book.BookCandidate;
-import me.dodo.readingnotes.external.client.KakaoBookClient;
+import me.dodo.readingnotes.external.client.Yes24BookClient;
 import me.dodo.readingnotes.repository.BookRepository;
 import me.dodo.readingnotes.service.BookRefreshService;
 import org.slf4j.Logger;
@@ -16,8 +16,8 @@ import java.util.List;
 
 /**
  * 캐시된 도서 정보를 최신 상태로 유지하기 위한 배치.
- * 카카오 개발자 운영정책상 캐시된 데이터는 최신 상태로 유지해야 하므로,
- * 최종 갱신 후 STALE_DAYS 이상 지난 도서를 매일 일정량 재조회한다.
+ * 최종 갱신 후 STALE_DAYS 이상 지난 도서를 매일 일정량 YES24(itemDetail, ISBN13)로 재조회한다.
+ * YES24 API 키가 없으면 실행하지 않는다. (호출 간격은 Yes24BookClient 가 초당 한도에 맞춰 조절)
  */
 @Component
 public class BookRefreshScheduler {
@@ -30,20 +30,24 @@ public class BookRefreshScheduler {
     private static final int MAX_PER_RUN = 100;
 
     private final BookRepository bookRepository;
-    private final KakaoBookClient kakaoBookClient;
+    private final Yes24BookClient yes24BookClient;
     private final BookRefreshService bookRefreshService;
 
     public BookRefreshScheduler(BookRepository bookRepository,
-                                KakaoBookClient kakaoBookClient,
+                                Yes24BookClient yes24BookClient,
                                 BookRefreshService bookRefreshService) {
         this.bookRepository = bookRepository;
-        this.kakaoBookClient = kakaoBookClient;
+        this.yes24BookClient = yes24BookClient;
         this.bookRefreshService = bookRefreshService;
     }
 
     // 매일 오전 4시 실행 (공지 만료 배치와 겹치지 않게)
     @Scheduled(cron = "0 0 4 * * *")
     public void refreshStaleBooks() {
+        if (!yes24BookClient.isEnabled()) {
+            log.info("도서 캐시 갱신: YES24 API 키가 없어 건너뜀");
+            return;
+        }
         LocalDateTime threshold = LocalDateTime.now().minusDays(STALE_DAYS);
         List<Book> staleBooks = bookRepository.findStaleBooks(threshold, PageRequest.of(0, MAX_PER_RUN));
 
@@ -56,7 +60,7 @@ public class BookRefreshScheduler {
         for (Book book : staleBooks) {
             try {
                 // 네트워크 호출은 트랜잭션 밖에서 수행
-                List<BookCandidate> results = kakaoBookClient.searchByIsbn(book.getIsbn13());
+                List<BookCandidate> results = yes24BookClient.searchByIsbn(book.getIsbn13());
                 BookCandidate fresh = (results == null || results.isEmpty()) ? null : results.get(0);
 
                 if (fresh == null) {

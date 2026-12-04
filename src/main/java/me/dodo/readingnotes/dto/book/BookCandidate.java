@@ -6,8 +6,8 @@ import me.dodo.readingnotes.dto.common.AuthorsFlexibleDeserializer;
 import java.time.LocalDate;
 
 public class BookCandidate {
-    private String source; // KAKAO, NAVER
-    private String externalId; // 공급자별 고유 ID(카카오는 url 또는 isbn13 사용 권장)
+    private String source; // YES24, NLK, LOCAL (과거 데이터: KAKAO)
+    private String externalId; // 공급자별 고유 ID(YES24: itemId, 국중도: 제어번호, 없으면 isbn13)
     private String title;
 
     // 배열과 문자열 모두 수용함.

@@ -2,7 +2,7 @@ package me.dodo.readingnotes.scheduler;
 
 import me.dodo.readingnotes.domain.Book;
 import me.dodo.readingnotes.dto.book.BookCandidate;
-import me.dodo.readingnotes.external.client.KakaoBookClient;
+import me.dodo.readingnotes.external.client.Yes24BookClient;
 import me.dodo.readingnotes.repository.BookRepository;
 import me.dodo.readingnotes.service.BookRefreshService;
 import org.junit.jupiter.api.DisplayName;
@@ -31,7 +31,7 @@ class BookRefreshSchedulerTest {
     BookRepository bookRepository;
 
     @Mock
-    KakaoBookClient kakaoBookClient;
+    Yes24BookClient yes24BookClient;
 
     @Mock
     BookRefreshService bookRefreshService;
@@ -58,9 +58,10 @@ class BookRefreshSchedulerTest {
     void refreshStaleBooks_appliesEachResult() {
         Book b1 = bookWith(1L, "9781111111111");
         Book b2 = bookWith(2L, "9782222222222");
+        when(yes24BookClient.isEnabled()).thenReturn(true);
         when(bookRepository.findStaleBooks(any(), any())).thenReturn(List.of(b1, b2));
-        when(kakaoBookClient.searchByIsbn("9781111111111")).thenReturn(List.of(candidateWith("9781111111111")));
-        when(kakaoBookClient.searchByIsbn("9782222222222")).thenReturn(List.of(candidateWith("9782222222222")));
+        when(yes24BookClient.searchByIsbn("9781111111111")).thenReturn(List.of(candidateWith("9781111111111")));
+        when(yes24BookClient.searchByIsbn("9782222222222")).thenReturn(List.of(candidateWith("9782222222222")));
 
         scheduler.refreshStaleBooks();
 
@@ -69,11 +70,12 @@ class BookRefreshSchedulerTest {
     }
 
     @Test
-    @DisplayName("Kakao 결과가 없으면 갱신하지 않고 넘어간다")
+    @DisplayName("YES24 결과가 없으면 갱신하지 않고 넘어간다")
     void refreshStaleBooks_skipsWhenNoResult() {
         Book b1 = bookWith(1L, "9781111111111");
+        when(yes24BookClient.isEnabled()).thenReturn(true);
         when(bookRepository.findStaleBooks(any(), any())).thenReturn(List.of(b1));
-        when(kakaoBookClient.searchByIsbn("9781111111111")).thenReturn(List.of()); // 결과 없음
+        when(yes24BookClient.searchByIsbn("9781111111111")).thenReturn(List.of()); // 결과 없음
 
         scheduler.refreshStaleBooks();
 
@@ -85,9 +87,10 @@ class BookRefreshSchedulerTest {
     void refreshStaleBooks_continuesAfterException() {
         Book b1 = bookWith(1L, "9781111111111");
         Book b2 = bookWith(2L, "9782222222222");
+        when(yes24BookClient.isEnabled()).thenReturn(true);
         when(bookRepository.findStaleBooks(any(), any())).thenReturn(List.of(b1, b2));
-        when(kakaoBookClient.searchByIsbn("9781111111111")).thenThrow(new RuntimeException("API 오류"));
-        when(kakaoBookClient.searchByIsbn("9782222222222")).thenReturn(List.of(candidateWith("9782222222222")));
+        when(yes24BookClient.searchByIsbn("9781111111111")).thenThrow(new RuntimeException("API 오류"));
+        when(yes24BookClient.searchByIsbn("9782222222222")).thenReturn(List.of(candidateWith("9782222222222")));
 
         scheduler.refreshStaleBooks();
 
@@ -98,11 +101,24 @@ class BookRefreshSchedulerTest {
     @Test
     @DisplayName("갱신 대상이 없으면 외부 호출도 하지 않는다")
     void refreshStaleBooks_noopWhenEmpty() {
+        when(yes24BookClient.isEnabled()).thenReturn(true);
         when(bookRepository.findStaleBooks(any(), any())).thenReturn(List.of());
 
         scheduler.refreshStaleBooks();
 
-        verifyNoInteractions(kakaoBookClient);
+        verify(yes24BookClient, never()).searchByIsbn(any());
+        verifyNoInteractions(bookRefreshService);
+    }
+
+    @Test
+    @DisplayName("YES24 API 키가 없으면 대상 조회도 하지 않는다")
+    void refreshStaleBooks_skipsWhenYes24Disabled() {
+        when(yes24BookClient.isEnabled()).thenReturn(false);
+
+        scheduler.refreshStaleBooks();
+
+        verifyNoInteractions(bookRepository);
+        verify(yes24BookClient, never()).searchByIsbn(any());
         verifyNoInteractions(bookRefreshService);
     }
 }

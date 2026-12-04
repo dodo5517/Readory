@@ -8,8 +8,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class LinkBookRequest {
-    private String source;       // "KAKAO"
-    private String externalId;   // 공급자별 ID (카카오는 url/ISBN13 등)
+    private String source;       // "YES24" / "NLK" / "LOCAL"
+    private String externalId;   // 공급자별 ID (YES24 itemId, 국중도 제어번호, 없으면 ISBN13)
     private String isbn13;       // 가능하면 제공
     private String isbn10;
     private String title;        // 표준화해 저장할 내부 기준값
