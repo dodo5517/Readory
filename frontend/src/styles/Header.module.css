@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════
+   Header
+   ═══════════════════════════════════════════════ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background-color: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /*font-family: 'Georgia', serif;*/
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--main-hr);
+}
+
+/* ── Left ── */
+.left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.username {
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text-strong);
+    transition: color 0.2s;
+}
+
+.username:hover {
+    color: var(--btn-bg);
+}
+
+/* ── Token HUD ── */
+.tokenWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.tokenBadge {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+    cursor: default;
+    outline: none;
+}
+.tokenHovered {
+    opacity: 1;
+    cursor: pointer;
+}
+.tokenBadge:active { opacity: 0.5; }
+.tokenExpired { opacity: 1 !important; }
+
+.segClockSvg { display: block; flex-shrink: 0; }
+
+
+
+.extendBtn { display: none; }
+
+.tokenWrap:hover .tokenBadge,
+.tokenWrap:focus-within .tokenBadge {
+    opacity: 1;
+}
+
+/* ── Nav (데스크탑 상단 네비) ── */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navItem {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500; /* 기본 굵기 */
+    color: var(--text-normal);
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+/* 1. 호버 시 색상만 변경 */
+.navItem:hover,
+.navItem.active {
+    color: var(--text-strong);
+    font-weight: 700; /* 실제 볼드 적용 */
+}
+
+/* 2. 핵심: 가상 요소로 미리 공간 확보 */
+.navItem::after {
+    display: block;
+    content: attr(data-text); /* HTML의 data-text 속성값을 가져옴 */
+    font-weight: 700;         /* 미리 볼드체 두께만큼 공간 계산 */
+    height: 0;               /* 화면에는 보이지 않게 높이 제거 */
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.navFaq {
+    color: var(--nav-muted) !important;
+    font-size: 0.82rem !important;
+}
+
+.navFaq:hover {
+    color: var(--text-hover) !important;
+}
+
+/* ── Logout ── */
+.logoutButton {
+    all: unset;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-normal);
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.logoutButton:hover {
+    font-weight: 700;
+    color: var(--danger-color);
+}
+
+.logoutButton::after {
+    display: block;
+    content: attr(data-text);
+    font-weight: 700;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+/* ── Divider ── */
+.divider {
+    display: inline-block;
+    width: 1px;
+    height: 13px;
+    background: var(--border-color);
+    margin: 0 2px;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+
+/* ── Bottom Tab Bar (모바일 전용) ── */
+.bottomNav {
+    display: none;
+}
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    /* 상단 헤더는 모바일에서 완전히 숨김 (하단 탭바가 대신함) */
+    .header {
+        display: none;
+    }
+
+    /* ── Bottom Tab Bar ── */
+    .bottomNav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        justify-content: space-around;
+        align-items: stretch;
+        background: var(--card-bg);
+        border-top: 1px solid var(--border-color);
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    }
+
+    .bottomNavItem {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 4px;
+        text-decoration: none;
+        color: var(--text-normal);
+        font-size: 0.72rem;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .bottomNavItem.active {
+        color: var(--btn-bg);
+        font-weight: 700;
+    }
+}

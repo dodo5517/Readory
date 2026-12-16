@@ -1,0 +1,187 @@
+/* ═══════════════════════════════════════════════
+   BookCarousel
+   ═══════════════════════════════════════════════ */
+.carousel {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 56px 100px 64px;
+    border-bottom: 1px solid var(--main-hr);
+}
+
+/* ── Left label ── */
+.left {
+    min-width: 180px;
+    flex-shrink: 0;
+}
+
+.heading {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+}
+
+.left a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+}
+
+.left a:hover {
+    color: var(--btn-bg);
+}
+
+/* ── Scroll wrapper ── */
+.wrapper {
+    flex: 1;
+    display: flex;
+    margin-left: 15.8vw;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* ── Nav buttons ── */
+.navBtn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    align-self: center;
+    margin-bottom: 0;
+}
+
+.navBtn:hover {
+    background: var(--light-bg);
+    border-color: var(--text-muted);
+    transform: scale(1.08);
+}
+
+/* ── Book list ── */
+.bookList {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    padding: 4px 2px 16px;
+    cursor: pointer;
+}
+
+.bookList::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Single book ── */
+.bookItem {
+    min-width: 130px;
+    max-width: 130px;
+    text-align: left;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.bookItem:hover {
+    transform: translateY(-4px);
+    opacity: 0.88;
+}
+
+.bookImage {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    display: block;
+}
+
+.bookTitle {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+    /* 2줄 말줄임 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.bookAuthor {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    .carousel {
+        flex-direction: column;
+        gap: 27px;
+        padding: 32px 20px 40px;
+    }
+
+    .left {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .heading {
+        margin: 0 0 5px;
+        font-size: 1.3rem;
+    }
+
+    .wrapper {
+        position: relative;
+        margin-left: 10px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .navBtn {
+        display: none;
+    }
+
+    .bookList {
+        flex: 1;
+        min-width: 0;
+        gap: 14px;
+        padding-bottom: 12px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .bookItem {
+        min-width: 110px;
+        max-width: 110px;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+    }
+
+    .bookTitle { font-size: 0.82rem; }
+    .bookAuthor { font-size: 0.72rem; }
+}

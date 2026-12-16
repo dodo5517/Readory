@@ -1,0 +1,180 @@
+:root {
+  --bg: #f9f9f9;
+  --card-bg: #fff;
+  --text-main: #000000;
+  --text-sub: #666;
+  --input-border: #ddd;
+  --input-focus: #3a6b52;
+  --input-focus-shadow: rgba(58, 107, 82, 0.12);
+  --btn-bg: #3a6b52;
+  --btn-hover: #2d5540;
+  --link: #3a6b52;
+  --header-bg: #f9f9f9;
+  --text-strong: #333333;
+  --text-hover: #222222;
+  --text-normal: #555555;
+  --text-muted: #888;
+  --nav-muted: #868e96;
+  --light-bg: #f5f5f5;
+  --white: #fff;
+  --copy-border: #ccc;
+  --link-color: #3a6b52;
+  --border-color: #eee;
+  --avatar-bg: #f5d5d5;
+  --img-border: #ffffff;
+  --img-bg: #f3f3f3;
+  --img-hover: #ddd;
+  --link-hover: #f0f0f0;
+  --main-hr: #eee;
+  --comment: #999;
+  --day-heaing: #333;
+  --card-border: #e8e8e8;
+  --record-comment: #9ca3af;
+  --record-quote: #444;
+  --record-quote-strong: #444;
+  --badge-linked-bg: #f0f7f3;
+  --badge-linked-text: #1e4d36;
+  --book-quote-color: #8b5a3c;
+  --toc-line: #d8d8d8;
+  --edit-btn-hover-bg: #eef4f0;
+  --edit-btn-border: #cdddd4;
+  --page-btn: #111;
+  --placeholder: #777;
+  --search-btn: #f6f9f7;
+  --danger-border: #e8b4b4;
+  --danger-color: #c0474a;
+  --danger-bg: #fdf5f5;
+  --danger-hover: #f8ecec;
+
+  --weekday-text: #555;
+  --day-bg: #f9f9f9;
+
+  /* ─── 하이라이트(형광펜) 마커 색 (light) ──────────── */
+  --mk-green: #cbe8d3;
+  --mk-peach: #f9e1c1;
+
+  --shadow-lift: 0 8px 20px rgba(0,0,0,.18), 0 3px 6px rgba(0,0,0,.10);
+  --shadow-press: 0 4px 10px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.08);
+  --card-hover-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  --hover-brightness: 1.02;
+
+  --calendar-intensity-1: rgba(58, 107, 82, 0.25);
+  --calendar-intensity-2: rgba(58, 107, 82, 0.50);
+  --calendar-intensity-3: rgba(58, 107, 82, 0.75);
+  --calendar-intensity-4: rgba(58, 107, 82, 1.00);
+
+  /* ─── Calendar 전용 추가 변수 (light) ──────────────── */
+  --cal-nav-border: #ddd;
+  --cal-nav-hover-bg: #f0f0f0;
+  --cal-nav-hover-border: #bbb;
+  --cal-day-hover: #eef5f1;
+  --cal-day-hover-border: #b8d8c4;
+  --cal-active-text: #1e4d36;
+  --cal-active-shadow: rgba(58, 107, 82, 0.25);
+  --cal-badge-bg: rgba(255, 255, 255, 0.55);
+  --cal-badge-text: #1e4d36;
+  --hm-empty: #e8e8e8;
+  --hm-border: rgba(0, 0, 0, 0.25);
+
+}
+
+[data-theme='dark'] {
+  --bg: #1e1e1e;
+  --card-bg: #2a2a2a;
+  --text-main: #ffffff;
+  --text-sub: #aaaaaa;
+  --input-border: #444;
+  --input-focus: #3a6b52;
+  --input-focus-shadow: rgba(58, 107, 82, 0.25);
+  --btn-bg: #3a6b52;
+  --btn-hover: #4a7d62;
+  --link: #c4884a;
+  --header-bg: #1a1a1a;
+  --text-strong: #f0f0f0;
+  --text-hover: #ffffff;
+  --text-normal: #aaaaaa;
+  --text-muted: #bbbbbb;
+  --nav-muted: #8f96a3;
+  --border-color: #444;
+  --light-bg: #2a2a2a;
+  --white: #1e1e1e;
+  --copy-border: #666;
+  --link-color: #3a6b52;
+  --avatar-bg: #3d2020;
+  --img-border: #1e1e1e;
+  --img-bg: #ffffff;
+  --img-hover: #ccc;
+  --link-hover: #2a2a2a;
+  --main-hr: #333;
+  --comment: #bbb;
+  --day-heaing: #ccc;
+  --card-border: #2c2c2c;
+  --record-comment: #4b5563;
+  --record-quote: #bbb;
+  --record-quote-strong: #ffffff;
+  --badge-linked-bg: #2a2a2a;
+  --badge-linked-text: #7abf9a;
+  --book-quote-color: #c08d5f;
+  --toc-line: #3a3a3a;
+  --edit-btn-hover-bg: #243029;
+  --edit-btn-border: #3a4f44;
+  --page-btn: #eee;
+  --placeholder: #777;
+  --search-btn: #1f1f23;
+  --danger-border: #7a2e2e;
+  --danger-color: #f06060;
+  --danger-bg: #261818;
+  --danger-hover: #301e1e;
+
+  --weekday-text: #aaa;
+  --day-bg: #262626;
+
+  /* ─── 하이라이트(형광펜) 마커 색 (dark) — 반투명 발광 ── */
+  --mk-green: rgba(120, 205, 150, 0.30);
+  --mk-peach: rgba(240, 175, 95, 0.30);
+
+  --shadow-lift: 0 0 0 1px rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.70), 0 4px 10px rgba(0,0,0,.45);
+  --shadow-press: 0 0 0 1px rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.60);
+  --card-hover-shadow: 0 2px 12px rgba(255,255,255,0.12);
+  --hover-brightness: 1.06;
+
+  --calendar-intensity-1: rgba(160, 180, 150, 0.20);
+  --calendar-intensity-2: rgba(160, 180, 150, 0.40);
+  --calendar-intensity-3: rgba(160, 180, 150, 0.65);
+  --calendar-intensity-4: rgba(160, 180, 150, 0.90);
+
+  /* ─── Calendar 전용 추가 변수 (dark) ───────────────── */
+  --cal-nav-border: #444;
+  --cal-nav-hover-bg: #333;
+  --cal-nav-hover-border: #666;
+  --cal-day-hover: #1a2e22;
+  --cal-day-hover-border: #3a6b52;
+  --cal-active-text: #dceee6;
+  --cal-active-shadow: rgba(220, 235, 228, 0.20);
+  --cal-badge-bg: rgba(0, 0, 0, 0.25);
+  --cal-badge-text: #dceee6;
+  --hm-empty: #202020;
+  --hm-border: rgba(255, 255, 255, 0.3);
+
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text-main);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  monospace;
+}
+
+/* 인쇄 시 앱 크롬(ThemeToggle 등) 숨김 — 프린트 뷰만 남김 */
+@media print {
+  .app-container > button { display: none !important; }
+}

@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════
+   ThemeToggle
+   ═══════════════════════════════════════════════ */
+.toggleButton {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    line-height: 1;
+}
+
+.toggleButton:hover {
+    background-color: var(--light-bg);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+    transform: scale(1.08);
+}
+
+.toggleButton:active {
+    transform: scale(0.96);
+}
+
+:global(body.modal-open) .toggleButton {
+    display: none;
+}
+
+/* 모바일에서는 하단 탭바와 겹치므로 숨김 (마이페이지 안에 별도 다크모드 전환 버튼 있음) */
+@media (max-width: 768px) {
+    .toggleButton {
+        display: none;
+    }
+}

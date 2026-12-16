@@ -1,0 +1,60 @@
+/* App.styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/** {*/
+/*  user-select: none;*/
+/*  cursor: default;*/
+/*}*/
+
+/* input 요소들은 예외 처리 */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  user-select: text !important;
+  cursor: text !important;
+}
+
+/* 버튼과 링크는 포인터 커서 */
+button,
+a,
+[role="button"] {
+  cursor: pointer !important;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 12px;
+    font-size: 1.2rem;
+  }
+
+  main {
+    padding: 16px 12px calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    font-size: 1rem;
+  }
+}
+
+.content {
+  max-width: 1024px;
+  margin: 0 auto;
+  width: 100%;
+}

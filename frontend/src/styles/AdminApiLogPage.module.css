@@ -1,0 +1,650 @@
+.section {
+    padding: 20px 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.pageTitle {
+    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+/* 툴바 */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.searchGroup {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+}
+
+.searchInput {
+    flex: 1;
+    height: var(--ctl-h);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 0.95rem;
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.searchInput::placeholder {
+    color: var(--placeholder);
+}
+
+.searchInput:focus {
+    outline: none;
+}
+
+.searchBtn {
+    height: var(--ctl-h);
+    padding: 0 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.searchBtn:hover {
+    background: var(--search-btn);
+}
+
+.segment {
+    display: inline-flex;
+    gap: 6px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    padding: 4px;
+}
+
+.segBtn {
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--placeholder);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.isActive {
+    background: var(--search-btn);
+    color: var(--page-btn);
+    font-weight: 600;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 14px;
+    flex-wrap: wrap;
+}
+
+.select {
+    height: var(--ctl-h);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 0 12px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+.error {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-color);
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+/* 테이블 */
+.tableWrap {
+    border: 1px solid var(--main-hr);
+    border-radius: 10px;
+    background: var(--card-bg);
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table thead {
+    background: var(--bg, #fafafa);
+    border-bottom: 1px solid var(--main-hr);
+}
+
+.table th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 12px 14px;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--main-hr);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.row {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.row:hover {
+    background: var(--link-hover);
+}
+
+.thId { width: 60px; }
+.thMethod { width: 70px; }
+.thPath { width: auto; min-width: 180px; }
+.thStatus { width: 60px; }
+.thResult { width: 85px; }
+.thTime { width: 85px; }
+.thUser { width: 110px; }
+
+.tdId {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+/* HTTP 메서드 뱃지 */
+.methodBadge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.methodGet {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.methodPost {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.methodPut {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.methodPatch {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.methodDelete {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Path 코드 */
+.pathCode {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    word-break: break-all;
+}
+
+/* 상태 코드 뱃지 */
+.statusBadge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.statusOk {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.statusError {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* 결과 뱃지 */
+.resultBadge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.fail {
+    background: var(--danger-bg, #ffebee);
+    color: var(--danger-color, #d32f2f);
+}
+
+/* 실행시간 뱃지 */
+.timeBadge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    background: var(--bg, #f5f5f5);
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+
+/* 유저 정보 */
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.userId {
+    font-weight: 500;
+}
+
+.userRole {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    background: var(--badge-linked-bg, #e3f2fd);
+    color: var(--badge-linked-text, #1976d2);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.roleBadge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    background: var(--badge-linked-bg, #e3f2fd);
+    color: var(--badge-linked-text, #1976d2);
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.ipCode {
+    font-family: monospace;
+    font-size: 0.85rem;
+    background: var(--bg, #f5f5f5);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* 카드 리스트 (모바일) */
+.cardList {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emptyCard {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px solid var(--main-hr);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+.card {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--main-hr);
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: var(--link-hover);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.cardHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cardId {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.cardPath {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: var(--bg, #fafafa);
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.cardPath code {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cardRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cardLabel {
+    flex: 0 0 50px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* 페이지네이션 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.pageBtn {
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.pageBtn:hover {
+    background: var(--search-btn);
+}
+
+.pageBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pageInfo {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    min-width: 90px;
+    text-align: center;
+}
+
+/* ========================
+   모달 상세 스타일
+   ======================== */
+
+.detailHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg, #fafafa);
+    border-radius: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detailHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detailId {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.methodBadgeLg {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.statusBadgeLg {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+.resultBadgeLg {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* Path 섹션 */
+.pathSection {
+    padding: 12px 14px;
+    background: var(--bg, #fafafa);
+    border: 1px solid var(--main-hr);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.pathFullCode {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    word-break: break-all;
+}
+
+/* 코드 섹션 (Query String) */
+.codeSection {
+    border: 1px solid var(--main-hr);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.codeSectionLabel {
+    display: block;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg, #fafafa);
+    border-bottom: 1px solid var(--main-hr);
+}
+
+.codeContent {
+    padding: 12px 14px;
+    margin: 0;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    background: var(--card-bg);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* 에러 섹션 */
+.errorSection {
+    border: 1px solid var(--danger-border, #ffcdd2);
+    background: var(--danger-bg, #fff5f5);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.errorLabel {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--danger-color, #d32f2f);
+    margin-bottom: 8px;
+}
+
+.errorCodeRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.errorCodeLabel {
+    font-size: 0.85rem;
+    color: var(--danger-color, #d32f2f);
+    font-weight: 500;
+}
+
+.errorCode {
+    font-family: monospace;
+    font-size: 0.85rem;
+    background: rgba(211, 47, 47, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--danger-color, #d32f2f);
+}
+
+.errorContent {
+    font-size: 0.9rem;
+    color: var(--danger-color, #d32f2f);
+    word-break: break-word;
+}
+
+/* UserAgent */
+.uaSection {
+    border: 1px solid var(--main-hr);
+    background: var(--bg, #fafafa);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.uaLabel {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.uaContent {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    word-break: break-all;
+    line-height: 1.5;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+    .section {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 20px 0;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .segment {
+        width: 100%;
+    }
+
+    .segBtn {
+        flex: 1 1 50%;
+        padding: 0;
+        text-align: center;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* 테이블 숨기고 카드 표시 */
+    .tableWrap {
+        display: none;
+    }
+
+    .cardList {
+        display: flex;
+    }
+}

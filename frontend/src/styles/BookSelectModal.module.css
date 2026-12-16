@@ -1,0 +1,375 @@
+/* ═══════════════════════════════════════════════
+   BookSelectModal
+   ═══════════════════════════════════════════════ */
+:root {
+    --ctl-h: 40px;
+    --ctl-r: 8px;
+    --bd: 1px solid var(--border-color);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal {
+    max-width: 680px;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+    padding: 32px 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.16);
+}
+
+/* ── Header ── */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+}
+
+.closeBtn {
+    all: unset;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    transition: background 0.2s;
+    font-size: 0.9rem;
+}
+.closeBtn:hover { background: var(--light-bg); }
+
+/* ── Toolbar ── */
+.toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.segment {
+    display: inline-flex;
+    border: 1px solid var(--input-border);
+    background: var(--card-bg);
+    border-radius: var(--ctl-r);
+    padding: 4px;
+}
+
+.segBtn {
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.isActive {
+    background: var(--light-bg);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* ── Search field ── */
+.field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: var(--bd);
+    border-radius: var(--ctl-r);
+    background: var(--card-bg);
+    height: var(--ctl-h);
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+.field:focus-within { border-color: var(--input-focus); }
+
+.searchInput {
+    flex: 1;
+    border: none;
+    height: 100%;
+    padding: 0 12px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: transparent;
+}
+.searchInput::placeholder { color: var(--placeholder); }
+.searchInput:focus { outline: none; }
+
+.searchBtn {
+    height: 100%;
+    border: none;
+    border-left: 1px solid var(--border-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    padding: 0 12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.searchBtn:hover { background: var(--light-bg); color: var(--text-main); }
+.searchBtnClear { border-left: none; font-size: 1rem; }
+
+/* ── Content ── */
+.content {
+    max-height: 46vh;
+    overflow: auto;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 0;
+    margin-bottom: 4px;
+}
+
+.helperText {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ── List (desktop) ── */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.item:hover {
+    background: var(--light-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.thumbWrap {
+    width: 48px;
+    height: 66px;
+    flex: 0 0 auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--light-bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.thumb { width: 100%; height: 100%; object-fit: cover; }
+.thumbPlaceholder { font-size: 0.65rem; color: var(--text-muted); text-align: center; }
+
+.meta { flex: 1; min-width: 0; }
+
+.bookTitle {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.subLine {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badges { margin-top: 5px; display: flex; gap: 5px; flex-wrap: wrap; }
+
+.badge {
+    font-size: 0.7rem;
+    border: 1px solid var(--border-color);
+    background: var(--light-bg);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 1px 7px;
+}
+
+.badgeLight {
+    font-size: 0.7rem;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 1px 7px;
+}
+
+.selectBtn {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-main);
+    flex: 0 0 auto;
+    transition: background 0.2s;
+}
+.selectBtn:hover { background: var(--light-bg); }
+
+/* ── Card track (mobile) ── */
+.cardTrack { display: none; }
+
+/* ── Footer ── */
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 14px;
+}
+
+.secondaryBtn {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background 0.2s;
+}
+.secondaryBtn:hover { background: var(--light-bg); }
+
+.moreResultsLink {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.moreResultsLink:hover { color: var(--text-main); }
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    :root { --ctl-h: 44px; }
+
+    .modal { padding: 20px; width: calc(100% - 32px); }
+
+    .content {
+        max-height: none;
+        border: none;
+        padding: 0;
+    }
+
+    .list { display: none; }
+
+    .cardTrack {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 8px 2px 12px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .cardTrack::-webkit-scrollbar { display: none; }
+
+    .card {
+        min-width: 140px;
+        max-width: 160px;
+        flex-shrink: 0;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 10px;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .card:hover { background: var(--light-bg); }
+
+    .cardThumbWrap {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: var(--light-bg);
+        overflow: hidden;
+        margin-bottom: 8px;
+        display: grid;
+        place-items: center;
+    }
+    .cardThumb { width: 100%; height: 100%; object-fit: cover; }
+
+    .cardTitle {
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 0.85rem;
+        margin-bottom: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .cardAuthor {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .toolbar { grid-template-columns: 1fr; }
+    .segment { width: 100%; }
+    .segBtn { flex: 1; text-align: center; padding: 0; }
+
+    .footer {
+        gap: 8px;
+    }
+    .secondaryBtn {
+        flex: 1;
+        height: var(--ctl-h);
+        white-space: nowrap;
+        padding: 0 8px;
+    }
+
+}

@@ -1,0 +1,539 @@
+/* ═══════════════════════════════════════════════
+   Calendar
+   ═══════════════════════════════════════════════ */
+.hr { margin: 0 80px; border: none; border-top: 1px solid var(--main-hr); }
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    padding: 56px 13.17vw 64px 100px;
+    height: 440px;
+    box-sizing: border-box;
+    gap: 40px;
+}
+
+/* ══════════════════════════════
+   Left: 타이틀 + 탭 + 네비 (좁게)
+   ══════════════════════════════ */
+.left {
+    min-width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Stats 자리 공백 */
+.statsSpacer {
+    flex-shrink: 0;
+    min-width: 120px;
+}
+
+.leftTop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.pageTitle {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+    white-space: nowrap;
+}
+
+.viewTabs {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: fit-content;
+}
+.viewTab {
+    background: none;
+    border: none;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: -apple-system, sans-serif;
+    transition: color 0.2s;
+    white-space: nowrap;
+    position: relative;
+}
+.viewTab + .viewTab::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 1px; height: 10px;
+    background: var(--border-color);
+}
+.viewTab:hover { color: var(--text-main); }
+.viewTabActive {
+    color: var(--text-main);
+    font-weight: 700;
+}
+.viewTabActive::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 10px; right: 10px;
+    height: 1px;
+    background: var(--text-main);
+}
+
+.monthNav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.monthNav > button {
+    background: none;
+    border: 1px solid var(--border-color);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+.monthNav > button:hover { background: var(--light-bg); color: var(--text-main); }
+.navDisabled { opacity: 0.25 !important; cursor: not-allowed !important; }
+.navDisabled:hover { background: none !important; color: var(--text-muted) !important; }
+
+.main {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    padding: 2px 4px;
+    user-select: none;
+    min-width: 76px;
+    justify-content: center;
+}
+.monthLabel {
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.monthSep {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0 1px;
+}
+
+
+/* ══════════════════════════════
+   Stats: 독립 중간 열 (달력 뷰만)
+   ══════════════════════════════ */
+.stats {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    min-width: 120px;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.statValue {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    font-family: 'Georgia', serif;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.statLabel {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-family: -apple-system, sans-serif;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════
+   Right: 달력 or 히트맵 (넓게)
+   ══════════════════════════════ */
+.right {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+/* ── 달력 ── */
+.calendarArea {
+    height: 100%;
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid var(--main-hr);
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+.weekday {
+    text-align: center;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-normal);
+    font-family: -apple-system, sans-serif;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    flex: 1;
+    align-content: start;
+    row-gap: 0;
+}
+
+.day {
+    position: relative;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    color: var(--text-main);
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.day:not(.active):hover { opacity: 0.35; }
+
+/* 날짜 숫자 */
+.day > span:first-child {
+    position: relative;
+    z-index: 1;
+    line-height: 1;
+    transition: color 0.2s ease;
+    margin-bottom: 5px;
+}
+
+/* 도트 — active일 때만. 호버 시 자라서 숫자를 감싸는 원이 된다 */
+.day::after { content: none; }
+.active::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, calc(-50% + 14px));
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--calendar-intensity-4);
+    box-sizing: border-box;
+    z-index: 1;
+    transition: width 0.22s ease, height 0.22s ease, transform 0.22s ease,
+                background 0.22s ease, border-color 0.22s ease;
+    pointer-events: none;
+}
+
+/* 기록 있는 날 */
+.active { font-weight: 700; cursor: pointer; }
+
+/* 호버: 점이 자라 숫자를 감싸는 원이 된다 (숫자는 움직이지 않고, 원이 숫자 중심에 정렬)
+   -1px = 숫자 위치에 맞춘 광학적 보정값(작게 올림). 값을 키우면 원이 위로, 줄이면 아래로 */
+.active:hover::after {
+    width: 40px; height: 40px;
+    transform: translate(-50%, calc(-50% - 1px));
+    background: transparent;
+    border: 2px solid var(--calendar-intensity-4);
+}
+
+/* ══════════════════════════════
+   히트맵 — 한 해의 글
+   하루가 낱말 하나, 기록한 날은 초록
+   ══════════════════════════════ */
+
+.heatmapWrapper {
+    container-type: inline-size;
+    height: 100%;
+    overflow: hidden;
+
+    /* 상한 설정 */
+    --wu:  4.2px;  --wu:  clamp(3.2px, 0.52cqw, 5px);   /* 글자 한 자 폭 */
+    --wg:  5px;    --wg:  clamp(2.5px, 0.62cqw, 6px);   /* 낱말 사이 */
+    --wh:  8px;    --wh:  clamp(6px,   1.05cqw, 9px);   /* 낱말 높이 */
+    --wlh: 17px;   --wlh: clamp(11px,  2.3cqw,  19px);  /* 줄 간격 */
+}
+
+@media (max-width: 967px) {
+    .heatmapWrapper {
+        --wu:  1.8px;
+        --wg:  1.8px;
+        --wh:  4px;
+        --wlh: 11px;   --wlh: min(11px, 4.8cqw);
+    }
+}
+
+.prose {
+    font-size: 0;
+    line-height: var(--wlh);
+
+    /* 3건 이상 — intensity-4보다 한 단 더 나아간 잉크.
+       라이트는 더 어둡게, 다크는 더 밝게 */
+    --ink-deep: #2d5540;
+}
+:global([data-theme='dark']) .prose {
+    --ink-deep: #c2d4ae;
+}
+
+/* 월 = 낱말 묶음. 탭 스톱 12개 */
+.monthGroup {
+    cursor: pointer;
+    outline-offset: 2px;
+}
+.monthGroup:focus-visible {
+    outline: 1px solid var(--calendar-intensity-4);
+}
+
+/* 월 이름은 별도 행이 아니라 글 사이에 절 표시처럼 끼어듦 */
+.monthName {
+    font-family: 'Georgia', serif;
+    font-size: 0.62rem;
+    font-size: clamp(8px, 1.35cqw, 12px);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin: 0 calc(var(--wg) * 2) 0 calc(var(--wg) * 2.4);
+    transition: color 0.2s;
+}
+.monthGroup:first-child .monthName { margin-left: 0; }
+
+.monthGroup:hover .monthName { color: var(--ink-deep); }
+
+/* 아직 시작 안 한 달 — 이름은 남기되 클릭은 안 됨 */
+.monthGroupFuture { cursor: default; }
+.monthGroupFuture .monthName { opacity: 0.45; }
+.monthGroupFuture:hover .monthName { color: var(--text-muted); }
+
+.word {
+    display: inline-block;
+    height: var(--wh);
+    margin-right: var(--wg);
+    vertical-align: baseline;
+    border-radius: 0.5px;
+}
+
+/* 뒤에 문장부호가 붙는 낱말은 간격을 좁힘*/
+.wordTight { margin-right: 1px; }
+.punct { width: var(--wu); }
+
+.wordEmpty { background: var(--record-quote); opacity: 0.15; }
+.wordL2 { background: var(--calendar-intensity-3); }  /* 1건 */
+.wordL3 { background: var(--calendar-intensity-4); }  /* 2건 */
+.wordL4 { background: var(--ink-deep); }              /* 3건 이상 */
+
+/* 아직 오지 않은 날 — 색이 아니라 두께로 구분
+   기록 없는 날은 막대(6~9px), 안 온 날은 종이에 그어진 선 */
+.wordFuture {
+    height: 2px;
+    background: var(--record-quote);
+    opacity: 0.26;
+}
+
+.cursor {
+    display: inline-block;
+    width: 1px;
+    height: calc(var(--wh) + 3px);
+    background: var(--text-muted);
+    vertical-align: baseline;
+    opacity: 0.55;
+}
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (min-width: 769px) {
+    .mobileContainer { display: none; }
+}
+
+@media (max-width: 768px) {
+    .hr { margin: 0; }
+    .container { display: none; }
+
+    /* 모바일 전용 컨테이너 - 고정 높이 (달마다 주 수가 달라도 탭 전환 시 흔들리지 않도록) */
+    .mobileContainer {
+        display: flex;
+        flex-direction: column;
+        padding: 32px 20px 70px;
+        height: 520px;
+        box-sizing: border-box;
+    }
+
+    .pageTitle {
+        margin: 0 0 5px;
+        font-size: 1.3rem;
+    }
+
+    /* ── 모바일 상단: 타이틀 + 서브라인 ── */
+    .mobileTop {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 24px;
+        flex-shrink: 0;
+    }
+
+    /* 서브라인: 네비 + 날짜 + 탭 가로 배치 */
+    .mobileSubLine {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .mobileSubSep {
+        display: inline-block;
+        width: 1px;
+        height: 11px;
+        background: var(--border-color);
+        margin: 0 4px;
+        opacity: 0.6;
+        flex-shrink: 0;
+    }
+
+    /* 네비 버튼 */
+    .mobileNavBtn {
+        background: none;
+        border: none;
+        width: 22px; height: 22px;
+        cursor: pointer;
+        color: var(--text-muted);
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        transition: color 0.2s;
+        padding: 0;
+    }
+    .mobileNavBtn:hover { color: var(--text-main); }
+    .mobileNavBtn:disabled { opacity: 0.25; cursor: default; }
+
+    /* 날짜 텍스트 — 고정 너비로 탭 위치 유지 */
+    .mobileDateTitle {
+        font-size: 0.82rem;
+        font-weight: 600;
+        font-family: -apple-system, sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        color: var(--text-sub);
+        cursor: pointer;
+        line-height: 1;
+        white-space: nowrap;
+        display: inline-block;
+        width: 64px;
+        text-align: center;
+    }
+
+    /* 탭 토글 */
+    .mobileViewToggle {
+        display: flex;
+        align-items: center;
+        gap: 0;
+    }
+
+    .mobileToggleBtn {
+        background: none;
+        border: none;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 3px 10px;
+        font-family: -apple-system, sans-serif;
+        transition: color 0.2s;
+        white-space: nowrap;
+        position: relative;
+    }
+    .mobileToggleBtn + .mobileToggleBtn::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 50%;
+        transform: translateY(-50%);
+        width: 1px; height: 10px;
+        background: var(--border-color);
+    }
+    .mobileToggleBtn:hover { color: var(--text-main); }
+    .mobileToggleActive {
+        color: var(--text-main);
+        font-weight: 700;
+    }
+    .mobileToggleActive::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; left: 10px; right: 10px;
+        height: 1px;
+        background: var(--text-main);
+    }
+
+    /* 모바일 달력 영역 */
+    .mobileCalendar {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .mobileCalendar .weekdays {
+        max-width: 360px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .mobileCalendar .grid {
+        max-width: 360px;
+        margin: 0 auto;
+        width: 100%;
+        flex: 1;
+    }
+
+    .day { height: 44px; }
+
+    /* 모바일 히트맵 — 낱말을 키우고 줄 간격을 조여 성긴 줄무늬가 아니라
+       한 덩어리 문단으로 읽히게 */
+    .heatmapWrapperMobile {
+        container-type: inline-size;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+
+        --wu:  2.6px;  --wu:  clamp(2px,  0.78cqw, 3.6px);
+        --wg:  3px;    --wg:  clamp(2px,  0.85cqw, 4px);
+        --wh:  7px;    --wh:  clamp(5px,  2.1cqw,  9px);
+        --wlh: 13px;   --wlh: clamp(11px, 3.4cqw,  14px);
+    }
+
+    /* 좁은 화면에서 월 이름이 낱말보다 튀지 않게 */
+    .heatmapWrapperMobile .monthName {
+        letter-spacing: 0.08em;
+        margin: 0 calc(var(--wg) * 1.6) 0 calc(var(--wg) * 1.8);
+    }
+}

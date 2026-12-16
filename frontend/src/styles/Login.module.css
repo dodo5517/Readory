@@ -1,0 +1,389 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg);
+    font-family: sans-serif;
+    padding: 9vh 16px 24px;
+    box-sizing: border-box;
+}
+
+.noticeBanner {
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    min-height: 61px;
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--text-main);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    opacity: 0.75;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.noticeIcon {
+    flex-shrink: 0;
+    margin-top: calc((1.5em - 13px) / 2);
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-top: 5vh;
+    }
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 36px 36px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    color: var(--text-main);
+}
+
+/* ── Hero: 로고 + 설명 ── */
+.hero {
+    margin-bottom: 24px;
+}
+
+.heroSignup {
+    margin-bottom: 10px;
+}
+
+.heroIcon {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+}
+
+.heroName {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+    margin: 0 0 8px;
+}
+
+.heroDesc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ── Form ── */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input {
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: transparent;
+    color: var(--text-main);
+    text-align: left;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 2px var(--input-focus-shadow);
+}
+
+.button {
+    padding: 0 10px;
+    height: 41px;
+    background-color: var(--btn-bg);
+    color: white;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.button:hover { background-color: var(--btn-hover); }
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.footer {
+    margin-top: 10px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+}
+
+.a {
+    color: var(--btn-bg);
+    text-decoration: none;
+    font-weight: 500;
+}
+.a:hover { text-decoration: underline; }
+
+/* ── Social login ── */
+.socialLogin {
+    margin-top: 16px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.divider span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.socialButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.socialLogin button {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 0;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.socialLogin button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border-color: var(--input-focus);
+}
+.socialLogin button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.socialLogin button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border-color);
+}
+
+.socialButtonLoading {
+    opacity: 1 !important;
+}
+
+@keyframes spinDark {
+    to { transform: rotate(360deg); }
+}
+
+.spinnerDark {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--text-muted);
+    border-radius: 50%;
+    animation: spinDark 0.7s linear infinite;
+}
+
+.socialLogin img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ── Bottom links ── */
+.bottomRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.helpLink {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.72rem;
+    padding: 3px 5px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+}
+.helpLink:hover {
+    color: var(--text-main);
+    background: var(--light-bg);
+}
+
+.dot {
+    display: inline-block;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--border-color);
+    flex-shrink: 0;
+    margin: 0 1px;
+}
+
+.githubIcon {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    margin-left: 4px;
+    border-radius: 50%;
+    transition: color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+.githubIcon:hover {
+    color: var(--text-main);
+    transform: scale(1.15);
+}
+.githubIcon svg { pointer-events: none; display: block; }
+
+@media (max-width: 480px) {
+    .card { padding: 28px 20px 20px; }
+}
+
+/* ── Disabled signup ── */
+.disabledLink {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    cursor: not-allowed;
+    font-weight: 500;
+}
+
+.demoHint {
+    color: var(--btn-bg);
+    font-weight: 500;
+}
+
+.formDisabled {
+    opacity: 0.35;
+    pointer-events: none;
+    filter: blur(0.6px);
+}
+
+.backButton {
+    width: 100%;
+    margin-top: 2px;
+}
+
+.googleHint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 10px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.signupDisabledBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.signupDisabledText {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    font-weight: 600;
+    margin: 0;
+}
+
+.signupDisabledSub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.lastLine {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+}
+
+.googleButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.googleButton:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
