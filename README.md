@@ -266,8 +266,8 @@ OAUTH2_KAKAO_REDIRECT_URI=https://your-domain/login/oauth2/code/kakao
 
 ```bash
 ./gradlew bootJar
-# build/libs/reading-notes-0.0.1-SNAPSHOT.jar 를 서버로 옮긴 뒤, .env가 있는 폴더에서
-java -jar reading-notes-0.0.1-SNAPSHOT.jar
+# build/libs/readory-0.0.1-SNAPSHOT.jar 를 서버로 옮긴 뒤, .env가 있는 폴더에서
+java -jar readory-0.0.1-SNAPSHOT.jar
 ```
 
 <details>
@@ -283,7 +283,7 @@ After=network.target
 User=readory
 # .env가 있는 폴더
 WorkingDirectory=/opt/readory
-ExecStart=/usr/bin/java -jar /opt/readory/reading-notes-0.0.1-SNAPSHOT.jar
+ExecStart=/usr/bin/java -jar /opt/readory/readory-0.0.1-SNAPSHOT.jar
 Restart=on-failure
 
 [Install]
