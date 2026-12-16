@@ -1,0 +1,340 @@
+/* ═══════════════════════════════════════════════
+   BookShelfPage
+   ═══════════════════════════════════════════════ */
+.container {
+    padding: 40px 24px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 20px;
+}
+
+.searchInput {
+    flex: 1;
+    height: 40px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 0.9rem;
+    background: var(--card-bg);
+    color: var(--text-main);
+    transition: border-color 0.2s;
+}
+.searchInput::placeholder { color: var(--placeholder); }
+.searchInput:focus {
+    outline: none;
+    border-color: var(--input-focus);
+}
+
+.searchBtn {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+@media (hover: hover) {
+    .searchBtn:hover { background: var(--light-bg); }
+}
+.searchBtn:active, .cardBtn:active {
+    background: var(--light-bg);
+    opacity: 0.7;
+}
+
+.segment {
+    display: inline-flex;
+    gap: 4px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.segBtn {
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.isActive {
+    background: var(--light-bg);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Desktop: segment left, search right */
+@media (min-width: 769px) {
+    .segment { order: 1; }
+    .toolbar > :first-child { order: 2; flex: 1; }
+}
+
+/* ── Year Group ── */
+.yearGroup {
+    margin-bottom: 32px;
+}
+
+.yearLabel {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-family: 'Georgia', serif;
+}
+
+/* ── Grid ── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px 14px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+@media (min-width: 769px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); }
+}
+
+/* ── Card ── */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 데스크탑 전용: 핀된 책 좌상단 하트 뱃지 */
+.pinnedHeart {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(196, 54, 54, 0.9);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* 다크모드: index.css [data-theme='dark'] 기준 */
+[data-theme='dark'] .pinnedHeart {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+}
+[data-theme='dark'] .menuBtnPinned {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+}
+
+/* ··· / 하트 메뉴 버튼 — 우상단 */
+.menuBtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.38);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s;
+    z-index: 2;
+}
+.card:hover .menuBtn { opacity: 1; }
+@media (hover: hover) {
+    .menuBtn:hover { background: rgba(0,0,0,0.6); }
+}
+
+/* 아이콘 토글: 기본은 ··· 표시 */
+.menuIconHeart { display: none; }
+.menuIconDots  { display: flex; }
+
+/* 드롭다운 */
+.dropdown {
+    position: absolute;
+    top: 36px;
+    right: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+    min-width: 120px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.dropdownItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    color: var(--text-main);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+}
+.dropdownItem:last-child { border-bottom: none; }
+@media (hover: hover) {
+    .dropdownItem:hover { background: var(--light-bg); }
+}
+.dropdownItem:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.dropdownDanger { color: var(--danger-color); }
+
+.cardBtn {
+    width: 100%;
+    flex: 1;
+    text-align: left;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, background 0.2s, transform 0.2s;
+}
+
+.cardBtn:hover {
+    background: var(--light-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* ── Cover ── */
+.coverWrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--light-bg);
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.09);
+    flex-shrink: 0;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.coverPlaceholder {
+    color: var(--placeholder);
+    font-size: 0.78rem;
+}
+
+/* ── Text ── */
+.bookTitle {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.3em;
+    font-family: 'Georgia', serif;
+}
+
+.author {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    .container { padding: 8px 12px 40px; }
+    .title { margin-bottom: 16px; }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .segment { width: 100%; }
+    .segBtn { flex: 1; text-align: center; padding: 0; }
+    .searchInput { font-size: 1rem; }
+
+    .bookTitle { font-size: 0.84rem; }
+    .author { font-size: 0.76rem; }
+
+    /* 모바일: ··· 버튼 항상 표시 */
+    .menuBtn { opacity: 1; }
+
+    /* 모바일 핀된 책: 붉은 하트 버튼으로 교체 */
+    .menuBtnPinned { background: rgba(196, 54, 54, 0.9); box-shadow: 0 0 0 2px #fff; }
+    .menuBtnPinned .menuIconHeart { display: flex; }
+    .menuBtnPinned .menuIconDots  { display: none; }
+
+    /* 모바일: 좌상단 하트 뱃지 숨김 */
+    .pinnedHeart { display: none; }
+
+    .yearGroup { margin-bottom: 24px; }
+    .yearLabel { font-size: 0.92rem; }
+}
+
+/* 터치 디바이스: 호버 고착 방지 */
+@media (hover: none) {
+    .cardBtn:hover { background: var(--card-bg); transform: none; box-shadow: none; }
+}

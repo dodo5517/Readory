@@ -1,0 +1,85 @@
+/* ═══════════════════════════════════════════════
+   Pagination
+   ═══════════════════════════════════════════════ */
+.wrap {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 8px;
+}
+
+.list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* ── Buttons ── */
+.navBtn,
+.pageBtn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--input-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-variant-numeric: tabular-nums;
+}
+
+.navBtn:hover:not(:disabled),
+.pageBtn:hover:not(:disabled) {
+    background: var(--light-bg);
+}
+
+.pageBtn.active {
+    background: var(--btn-bg);
+    color: #fff;
+    border-color: var(--btn-bg);
+    cursor: default;
+    font-weight: 600;
+}
+
+.navBtn:disabled,
+.pageBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ── Ellipsis ── */
+.ellipsis {
+    padding: 0 4px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    user-select: none;
+}
+
+/* ══════════════════════════════
+   Mobile
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    .wrap { margin: 16px 0 0; }
+
+    .list {
+        gap: 3px;
+        overflow-x: auto;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .list::-webkit-scrollbar { display: none; }
+
+    .navBtn,
+    .pageBtn {
+        min-width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+}

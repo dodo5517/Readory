@@ -1,10 +1,19 @@
-name: Deploy to Raspberry Pi
+name: Deploy Backend to Raspberry Pi
 
 on:
   push:
     branches: [ main ]
-    paths-ignore:
-      - '**.md' # .md 파일은 무시
+    paths: # 서버 코드가 바뀐 경우에만 배포
+      - 'src/**'
+      - 'gradle/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradlew'
+      - '.github/workflows/deploy-backend.yml'
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
 
 # job은 github 클라우드에서 하는 것임.
 jobs:
