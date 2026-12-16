@@ -1,0 +1,75 @@
+name: Deploy Frontend to Raspberry Pi
+
+on:
+  push:
+    branches: [ main ]
+    paths: # 프론트 코드가 바뀐 경우에만 배포 (.md만 바뀐 경우 제외)
+      - 'frontend/**'
+      - '!frontend/**.md'
+      - '.github/workflows/deploy-frontend.yml'
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout # 코드 가져오기
+        uses: actions/checkout@v4.2.2
+
+      - name: Setup Node.js # Node.js 설치
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies # 의존성 설치
+        run: npm ci
+
+      - name: Build # 프로젝트 빌드
+        run: npm run build
+        env:
+          REACT_APP_API_BASE_URL: ${{ secrets.REACT_APP_API_BASE_URL }}
+
+      - name: Connect to Tailscale # 러너를 tailnet에 임시 합류 (작업 후 자동 삭제)
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Wait for Pi # Pi와 tailnet 연결 확인
+        run: tailscale ping --until-direct=false -c 1 ${{ secrets.SSH_HOST }}
+
+      - name: Setup SSH Key # SSH 키 설정
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Upload Build Files
+        run: |
+          # 기존 파일 삭제
+          ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }} \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "rm -rf /var/www/readory-app/*"
+
+          # 새 파일 복사 후 전송
+          scp -i ~/.ssh/deploy_key -P ${{ secrets.SSH_PORT }} -r \
+            build/* \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/readory-app/
+
+      - name: Reload Nginx # Nginx 재로드
+        run: |
+          ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }} \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "sudo systemctl reload nginx"
