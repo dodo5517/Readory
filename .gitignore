@@ -41,8 +41,8 @@ application-oauth.properties
 application-private.properties
 application-book.properties
 
-package-lock.json
-node_modules/
+/package-lock.json
+/node_modules/
 
 .env
 
