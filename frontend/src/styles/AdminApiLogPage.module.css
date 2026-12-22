@@ -196,28 +196,28 @@
 }
 
 .methodGet {
-    background: #e3f2fd;
-    color: #1565c0;
+    background: var(--status-info-bg);
+    color: var(--status-info-text);
 }
 
 .methodPost {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--status-success-bg);
+    color: var(--status-success-text);
 }
 
 .methodPut {
-    background: #fff3e0;
-    color: #ef6c00;
+    background: var(--status-warning-bg);
+    color: var(--status-warning-text);
 }
 
 .methodPatch {
-    background: #f3e5f5;
-    color: #7b1fa2;
+    background: var(--status-purple-bg);
+    color: var(--status-purple-text);
 }
 
 .methodDelete {
-    background: #ffebee;
-    color: #c62828;
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
 }
 
 /* Path 코드 */
@@ -239,13 +239,13 @@
 }
 
 .statusOk {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--status-success-bg);
+    color: var(--status-success-text);
 }
 
 .statusError {
-    background: #ffebee;
-    color: #c62828;
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
 }
 
 /* 결과 뱃지 */
@@ -258,13 +258,13 @@
 }
 
 .success {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--status-success-bg);
+    color: var(--status-success-text);
 }
 
 .fail {
-    background: var(--danger-bg, #ffebee);
-    color: var(--danger-color, #d32f2f);
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
 }
 
 /* 실행시간 뱃지 */

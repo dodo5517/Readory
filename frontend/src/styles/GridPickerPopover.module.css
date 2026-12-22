@@ -104,7 +104,7 @@
 
 /* 선택된 셀 — 브랜드 초록 */
 .cellSelected {
-    background: #3a6b52 !important;
+    background: var(--btn-bg) !important;
     color: #fff !important;
 }
 

@@ -194,10 +194,10 @@
     border-radius: 6px;
 }
 
-.statusMatched { background: #e8f5e9; color: #2e7d32; }
-.statusUnmatched { background: #fff3e0; color: #ef6c00; }
-.statusPending { background: #e3f2fd; color: #1565c0; }
-.statusFailed { background: #ffebee; color: #c62828; }
+.statusMatched { background: var(--status-success-bg); color: var(--status-success-text); }
+.statusUnmatched { background: var(--status-warning-bg); color: var(--status-warning-text); }
+.statusPending { background: var(--status-info-bg); color: var(--status-info-text); }
+.statusFailed { background: var(--status-danger-bg); color: var(--status-danger-text); }
 
 .cardBody {
     display: flex;
@@ -338,8 +338,8 @@
 
 .matchedBookSection {
     padding: 14px;
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
+    background: var(--status-success-bg);
+    border: 1px solid var(--status-success-border);
     border-radius: 10px;
 }
 

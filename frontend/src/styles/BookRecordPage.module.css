@@ -520,7 +520,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #3a6b52;
+    background: var(--btn-bg);
     border: 2px solid var(--card-bg);
     display: block;
 }

@@ -230,7 +230,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #3a6b52;
+    background: var(--btn-bg);
     flex-shrink: 0;
     margin-top: 20px;
     opacity: 0.75;
@@ -284,7 +284,7 @@
     line-height: 1;
 }
 .miniMonthHeader:hover {
-    color: #3a6b52;
+    color: var(--btn-bg);
 }
 
 .miniWeekdays {
@@ -327,7 +327,7 @@
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #3a6b52;
+    background: var(--btn-bg);
     opacity: 0.65;
 }
 

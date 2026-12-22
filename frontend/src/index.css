@@ -76,6 +76,29 @@
   --hm-empty: #e8e8e8;
   --hm-border: rgba(0, 0, 0, 0.25);
 
+  /* ─── 상태 뱃지 색 (성공/정보/경고/위험/특수) ────────── */
+  --status-success-bg: #e8f5e9;
+  --status-success-text: #2e7d32;
+  --status-success-border: #a5d6a7;
+  --status-info-bg: #e3f2fd;
+  --status-info-text: #1565c0;
+  --status-info-border: #90caf9;
+  --status-warning-bg: #fff3e0;
+  --status-warning-text: #ef6c00;
+  --status-warning-border: #ffcc80;
+  --status-danger-bg: #ffebee;
+  --status-danger-text: #c62828;
+  --status-danger-border: #ef9a9a;
+  --status-purple-bg: #f3e5f5;
+  --status-purple-text: #7b1fa2;
+  --status-purple-border: #ce93d8;
+
+  /* ─── 반경(radius) 스케일 ──────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
 }
 
 [data-theme='dark'] {
@@ -155,6 +178,29 @@
   --cal-badge-text: #dceee6;
   --hm-empty: #202020;
   --hm-border: rgba(255, 255, 255, 0.3);
+
+  /* ─── 상태 뱃지 색 (성공/정보/경고/위험/특수) ────────── */
+  --status-success-bg: #1b3a24;
+  --status-success-text: #6fcf87;
+  --status-success-border: #2e5c3a;
+  --status-info-bg: #16324d;
+  --status-info-text: #64b5f6;
+  --status-info-border: #2c5a82;
+  --status-warning-bg: #3d2c14;
+  --status-warning-text: #ffb74d;
+  --status-warning-border: #6b4a1e;
+  --status-danger-bg: #3a1e1e;
+  --status-danger-text: #f06060;
+  --status-danger-border: #7a2e2e;
+  --status-purple-bg: #33203a;
+  --status-purple-text: #ce93d8;
+  --status-purple-border: #5c3a66;
+
+  /* ─── 반경(radius) 스케일 ──────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
 
 }
 
