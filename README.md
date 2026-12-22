@@ -17,11 +17,11 @@
 
 **Desktop**
 
-<img src="https://github.com/user-attachments/assets/03403272-2886-44d4-b150-debcb011182d" width="32%"> <img src="https://github.com/user-attachments/assets/25cd8593-7297-4148-81f8-3553dd9986f1" width="32%"> <img src="https://github.com/user-attachments/assets/049eb8a9-7933-4bd8-96aa-80a5b79f595c" width="32%">
+<img src="docs/images/desktop-1-home.png" alt="데스크톱 홈" width="32%"> <img src="docs/images/desktop-2-bookshelf.png" alt="데스크톱 책장" width="32%"> <img src="docs/images/desktop-3-book-detail.png" alt="데스크톱 책별 기록" width="32%">
 
 **Mobile**
 
-<img src="https://github.com/user-attachments/assets/4c785920-43e6-49fa-975f-60c4fa65c862" width="24%"> <img src="https://github.com/user-attachments/assets/fe029ee5-6c64-4be8-8f3b-cfdff7b23399"  width="24%"> <img  src="https://github.com/user-attachments/assets/ad0206f1-d9bc-4851-8abd-afb101a58be1"  width="24%"> <img src="https://github.com/user-attachments/assets/d789f1e8-df31-4c81-a71e-3988beeec154" width="24%">
+<img src="docs/images/mobile-1-home.png" alt="모바일 홈" width="24%"> <img src="docs/images/mobile-2-shelf-heatmap.png" alt="모바일 책장과 연간 기록" width="24%"> <img src="docs/images/mobile-3-records.png" alt="모바일 기록 목록" width="24%"> <img src="docs/images/mobile-4-calendar.png" alt="모바일 독서 캘린더" width="24%">
 
 ---
 
