@@ -190,11 +190,15 @@ frontend/src/
 | Java 17, Node.js 20 | O | 빌드용 (다른 곳에서 빌드한다면 서버에는 Java 17만 있으면 됨) |
 | PostgreSQL | O | 직접 설치하거나 Supabase 무료 플랜 |
 | S3 호환 스토리지 버킷 | O | 프로필 이미지 저장용. Supabase Storage, AWS S3, MinIO 등 |
-| 카카오 REST API 키 | O | [Kakao Developers](https://developers.kakao.com)에서 앱 생성 후 발급 (책 검색) |
+| 카카오 REST API 키 | O | [Kakao Developers](https://developers.kakao.com)에서 앱 생성 후 발급 (책 검색). 종료 예정, 아래 안내 참고 |
 | 국립중앙도서관 인증키 | O | [서지정보 Open API](https://www.nl.go.kr/seoji/)에서 신청 |
 | OAuth 클라이언트 (구글·카카오·네이버) | - | 소셜 로그인을 쓸 때만 |
 | Anthropic API 키 또는 Claude Code CLI | - | 독후감 기능을 쓸 때만 |
 | 도메인 + HTTPS | 권장 | 아이폰 단축어와 쿠키(`Secure`) 때문에 HTTPS 권장 |
+
+> **카카오 책 검색 종료 안내**  
+> Daum 검색 API(책 검색 포함)는 2027년 1월 2일부터 신규 이용이 중단되고, 2027년 4월 2일에 종료됩니다. ([카카오 공지](https://devtalk.kakao.com/t/daum-api-daum-search-api-new-usage-suspension-and-end-of-service/152877))  
+> 카카오 키를 쓸 수 없다면 `EXTERNAL_KAKAO_BOOK_REST_API_KEY`에 `unused`를 넣으세요. 국립중앙도서관 검색만으로 동작합니다. 다만 표지가 없는 책이 많을 수 있습니다.
 
 ### 2. 데이터베이스 준비
 
@@ -444,3 +448,9 @@ Notice
 | RefreshToken | id, userId, token (해시), deviceInfo, expiryDate |
 | ApiLog | userId, method, path, statusCode, executionTimeMs, errorCode |
 | UserAuthLog | userId, eventType, result, failReason, ipAddress, userAgent, provider |
+
+---
+
+## 라이선스
+
+[MIT License](LICENSE)
