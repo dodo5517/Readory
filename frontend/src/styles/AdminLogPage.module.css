@@ -210,13 +210,13 @@
 }
 
 .success {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--status-success-bg);
+    color: var(--status-success-text);
 }
 
 .failure {
-    background: var(--danger-bg, #ffebee);
-    color: var(--danger-color, #d32f2f);
+    background: var(--status-danger-bg);
+    color: var(--status-danger-text);
 }
 
 .ipCode {
